@@ -1,6 +1,6 @@
 # Raseel API and worker image (same image, different command).
 
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 RUN npm install -g pnpm@12.3.4 && apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -17,7 +17,7 @@ COPY docker/prune-prod-deps.sh /tmp/prune-prod-deps.sh
 RUN sh /tmp/prune-prod-deps.sh /out/node_modules/.pnpm
 
 # ── Runtime ──
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 # ffmpeg converts browser voice recordings to OGG/Opus for WhatsApp.
 RUN apk add --no-cache libc6-compat tini ffmpeg
 ENV NODE_ENV=production \
